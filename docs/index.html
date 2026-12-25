@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GalaxyReels — Scroll Instagram Reels from your Galaxy Watch</title>
-<meta name="description" content="Turn your Galaxy Watch bezel to move through Instagram Reels on Android. Try the interactive demo and download both apps for free.">
+<meta name="description" content="Turn your Galaxy Watch bezel to move through Instagram Reels on Android. Try the interactive demo and download a free watch-only beta.">
 <meta name="theme-color" content="#090a0c">
 <meta property="og:title" content="GalaxyReels · Turn the bezel. Scroll Reels.">
 <meta property="og:description" content="A free Instagram Reels remote for Galaxy Watch and Android. Try it in your browser.">
@@ -39,7 +39,7 @@
 <h1>Turn the bezel.<br><em>Scroll Reels.</em></h1>
 <p>Control Instagram Reels on your Android phone from your Galaxy Watch. Turn to skip, tap to pause, or hold to like.</p>
 <div class="actions"><a class="cta" href="#setup"><svg><use href="#download"/></svg>Download free</a><a href="#controls" class="secondary">See controls <svg><use href="#down"/></svg></a></div>
-<small>Two apps. No fees. No extra login.</small>
+<small>New watch-only beta · No phone APK needed</small>
 </div>
 <div class="stage" id="demo" aria-label="Interactive simulation of the watch remote">
 <div class="scene">
@@ -77,8 +77,31 @@
 <article><svg><use href="#speaker"/></svg><h3>Dial in the sound</h3><p>Tap the speaker and turn the bezel for media volume. Tap the center to mute, then the check to return.</p></article>
 </div></section>
 <section class="wrap block" id="setup">
-<div class="eyebrow">Free public beta  ·  v1.0.0-beta1</div>
-<h2>Get GalaxyReels.</h2><p>Install one app on each device. You’ll need an Android 9+ phone, a paired Wear OS 3+ watch with Google Play services, and a computer for watch setup.</p>
+<div class="eyebrow">Free public betas · Wear OS 3+</div>
+<h2>Get GalaxyReels.</h2>
+<p>Choose one edition for your paired Android phone and Galaxy Watch. Both need a computer to install the watch app over Wi-Fi.</p>
+<article class="direct" id="direct"><div><div class="eyebrow">Watch only · Experimental</div>
+<h3>GalaxyReels Direct</h3>
+<p>No phone APK or Accessibility service. Use your watch as a Bluetooth remote. Your watch must support Bluetooth HID and your phone must accept touch input over Bluetooth.</p></div>
+<a class="cta" href="https://github.com/FaizanTabassum/galaxyreels/releases/download/direct-v0.1.0-beta1/GalaxyReels-Direct-watch.apk"><svg><use href="#download"/></svg>Direct watch APK</a></article>
+<div class="verify"><a href="https://github.com/FaizanTabassum/galaxyreels/releases/tag/direct-v0.1.0-beta1">Direct release notes ↗</a><a href="https://github.com/FaizanTabassum/galaxyreels/releases/download/direct-v0.1.0-beta1/Direct-SHA256SUMS.txt">SHA-256 checksum ↗</a></div>
+<p class="notice"><b>Direct sends input to whatever is on screen.</b> It can’t check which app is open or whether the phone is locked. Tap Stop before switching apps. Compatibility with physical devices and Instagram is unverified.</p>
+<div class="steps">
+<details><summary>01 &nbsp; Install Direct on your watch</summary>
+<p>Get <a href="https://developer.android.com/tools/releases/platform-tools">Android Platform Tools</a>. Put the watch APK in the platform-tools folder. Connect the computer and watch to the same trusted Wi-Fi network. In your watch settings, enable Developer options, ADB debugging and Wireless debugging. Choose <b>Pair new device</b>.</p>
+<p>Open Terminal in the platform-tools folder. Replace the uppercase placeholders with values from the watch. Enter your pairing code only when prompted. The pairing port and the connection port on the main Wireless debugging screen are usually different.</p>
+<pre><code>./adb pair IP:PAIR_PORT
+./adb connect IP:CONNECT_PORT
+./adb -s IP:CONNECT_PORT install -r GalaxyReels-Direct-watch.apk
+./adb disconnect IP:CONNECT_PORT</code></pre>
+<p>On Windows PowerShell, use <code>.\adb.exe</code> in place of <code>./adb</code>. Turn debugging off when done. <a href="https://developer.android.com/training/wearables/get-started/debugging">Wear OS instructions ↗</a></p></details>
+
+<details><summary>02 &nbsp; Choose your phone</summary><p>On your watch, open <b>GalaxyReels Direct</b>. Allow Nearby devices if prompted and choose your paired Android phone. Only accept the Bluetooth input connection on your own phone. No phone download is required.</p></details>
+<details><summary>03 &nbsp; Start and stop Direct</summary><p>Open a full-screen Reel on your unlocked phone and close any menus. Tap <b>Start remote</b> on the watch and try a single bezel turn. If the gesture lands in the wrong place, tap <b>Stop</b>. Some phones may ignore Bluetooth touch reports or map them differently.</p><p>Tap <b>Stop</b> at the top of the dial before leaving Reels. Direct also ends the session when the watch app loses focus or after 60 seconds without input. The demo above shows the original dial. Direct replaces the clock with Stop.</p></details>
+</div>
+<details class="classic"><summary>Original beta · Requires a phone app</summary>
+<p>The original edition uses Google Play services on both devices and Android Accessibility on the phone. It checks for Instagram before sending gestures. It requires Android 9 or newer.</p>
+<p class="warning"><b>If Play Protect blocks the phone APK, tap OK and leave protection on.</b> Google may block browser downloads that request Accessibility access. <a href="https://developers.google.com/android/play-protect/warning-dev-guidance">Google’s explanation ↗</a></p>
 <div class="downloads">
 <article><svg><use href="#phone"/></svg><h3>Android phone</h3>
 <p>Open the phone APK on Android to install the companion.</p>
@@ -88,9 +111,9 @@
 <a class="cta" href="https://github.com/FaizanTabassum/galaxyreels/releases/download/v1.0.0-beta1/GalaxyReels-watch.apk"><svg><use href="#download"/></svg>Watch APK</a></article>
 </div>
 <div class="verify"><a href="https://github.com/FaizanTabassum/galaxyreels/releases/tag/v1.0.0-beta1">Release notes ↗</a><a href="https://github.com/FaizanTabassum/galaxyreels/releases/download/v1.0.0-beta1/SHA256SUMS.txt">SHA-256 checksums ↗</a></div>
-<p class="notice">Both APKs are signed and checked together. Physical watch testing with Instagram is still pending. This beta is distributed directly through GitHub.</p>
+<p class="notice">Use the two original APKs together. Direct is a separate edition. Physical watch testing with Instagram is still pending. This beta is distributed directly through GitHub.</p>
 <div class="steps">
-<details><summary>01 &nbsp; Install the watch app over Wi-Fi</summary>
+<details><summary>01 &nbsp; Install the original watch app over Wi-Fi</summary>
 <p>Get <a href="https://developer.android.com/tools/releases/platform-tools">Android Platform Tools</a>. Put the watch APK in the platform-tools folder. Connect the computer and watch to the same trusted Wi-Fi network. In your watch settings, enable Developer options, ADB debugging and Wireless debugging. Choose <b>Pair new device</b>.</p>
 <p>Open Terminal in the platform-tools folder. Replace the uppercase placeholders with values from the watch. Enter your pairing code only when prompted. The pairing port and the connection port on the main Wireless debugging screen are usually different.</p>
 <pre><code>./adb pair IP:PAIR_PORT
@@ -100,12 +123,13 @@
 <p>On Windows PowerShell, use <code>.\adb.exe</code> in place of <code>./adb</code>. Turn debugging off when done. <a href="https://developer.android.com/training/wearables/get-started/debugging">Wear OS instructions ↗</a></p></details>
 <details><summary>02 &nbsp; Allow phone controls</summary><p>Open GalaxyReels on your phone, read the permission details and switch on <b>Allow watch control</b>. Tap <b>Open Accessibility</b> and choose <b>GalaxyReels remote</b> under Installed apps or Downloaded apps.</p><p>Accessibility is powerful. Only grant it if you trust the app. If Android restricts this setting, review <a href="https://support.google.com/android/answer/12623953">Google’s safety guidance</a> before proceeding. You can turn off the remote or revoke access at any time.</p></details>
 <details><summary>03 &nbsp; Start scrolling</summary><p>On your unlocked phone, open Instagram Reels in portrait, full screen, with comments and menus closed. Launch GalaxyReels on your watch. Turn the bezel or tap the down arrow. Tap the watch clock to keep the remote awake for up to five minutes.</p><p>The companion can check which app is active, but it can’t identify the screen within Instagram. Use it only on a Reel. A tap in another view could activate a different control.</p></details>
-</div></section>
+</div></details></section>
 <section class="wrap block" id="faq"><div class="eyebrow">FAQ</div><h2>Good to know.</h2>
 <details><summary>Will my Galaxy Watch work?</summary><p>GalaxyReels targets Galaxy Watches running Wear OS 3 or newer, with a paired Android phone. Older Tizen models and iPhone pairing aren’t supported. Turn on the touch bezel in watch settings if your model offers it. On-screen arrows work without rotary input.</p></details>
+<details><summary>Why did Play Protect block the phone app?</summary><p>Google may block an app downloaded from a browser when it requests sensitive permissions such as Accessibility. Keep Play Protect on and dismiss the warning. Direct uses the Bluetooth connection from your watch and needs no phone app. If your device blocks a download, stop there. <a href="https://developers.google.com/android/play-protect/warning-dev-guidance">Read Google’s guidance ↗</a></p></details>
 <details><summary>What does the phone app access?</summary><p>Android grants the Accessibility service the ability to inspect windows and dispatch gestures. GalaxyReels checks the active app and its bounds, sends your requested gestures, and changes phone media volume. It doesn’t collect captions, messages, screenshots or account details. Google Play services handles commands and status through the Wear OS Data Layer, which can use Google’s cloud when Bluetooth is unavailable.</p></details>
-<details><summary>Why isn’t the watch responding?</summary><p>Check that both apps are installed from the same release and the phone shows “Phone ready”. Unlock the phone, open a Reel, then tap the status below the watch controls to retry. Keep automatic time enabled on both devices. Try the arrows if your watch doesn’t report bezel input.</p></details>
-<details><summary>Does the demo use my Instagram account?</summary><p>No. The demo uses three illustrative stills and simulated controls. On your devices, the center button sends a single tap, and holding the heart sends a double tap. Instagram’s response depends on its version and what’s visible. A watch confirmation means Android completed the gesture.</p></details>
+<details><summary>Why isn’t the watch responding?</summary><p>For Direct, make sure the watch is paired, Nearby devices is allowed and your phone supports Bluetooth touch input. If the watch reports a connection but no gestures work, stop the session. For the original edition, check that both apps are installed from the same release and the phone shows “Phone ready”. Unlock the phone, open a Reel, then tap the status below the watch controls to retry. Keep automatic time enabled on both devices. Try the arrows if your watch doesn’t report bezel input.</p></details>
+<details><summary>Does the demo use my Instagram account?</summary><p>No. The demo uses three illustrative stills and simulated controls. On your devices, the center button sends a single tap, and holding the heart sends a double tap. Instagram’s response depends on its version and what’s visible. A confirmation indicates local dispatch. It cannot verify what happened in Instagram.</p></details>
 <details><summary>Where can I report a bug?</summary><p><a href="https://github.com/FaizanTabassum/galaxyreels/issues">Open a GitHub issue</a> with the watch model, Wear OS version, phone model, Instagram version and what happened. Leave out account information, private messages and pairing codes.</p></details>
 </section>
 </main>
