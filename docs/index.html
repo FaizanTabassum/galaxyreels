@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GalaxyReels — Scroll Instagram Reels from your Galaxy Watch</title>
-<meta name="description" content="Turn your Galaxy Watch bezel to move through Instagram Reels on Android. Try the interactive demo and download a free watch-only beta.">
+<title>GalaxyReels Link · A Reels remote for Galaxy Watch</title>
+<meta name="description" content="Turn your Galaxy Watch bezel to move through Instagram Reels on Android. Try the interactive demo and explore your activity rings.">
 <meta name="theme-color" content="#090a0c">
 <meta property="og:title" content="GalaxyReels · Turn the bezel. Scroll Reels.">
 <meta property="og:description" content="A free Instagram Reels remote for Galaxy Watch and Android. Try it in your browser.">
@@ -30,16 +30,16 @@
 <symbol id="phone" viewBox="0 0 24 24"><rect x="5" y="1.5" width="14" height="21" rx="3"/><path d="M11 19.5h2"/></symbol>
 </svg>
 <header class="wrap"><a href="#top" class="logo"><img src="assets/mark.svg" width="39" height="39" alt="">GalaxyReels</a>
-<nav aria-label="Main"><a href="#controls">Controls</a><a href="#setup">Setup</a><a href="#faq">FAQ</a></nav>
+<nav aria-label="Main"><a href="#activity">Activity</a><a href="#controls">Controls</a><a href="#setup">Setup</a><a href="#faq">FAQ</a></nav>
 <a class="outline" href="https://github.com/FaizanTabassum/galaxyreels">GitHub <svg><use href="#arrow"/></svg></a></header>
 <main id="top">
 <section class="hero wrap">
 <div class="intro">
-<div class="kicker"><i></i> Free beta for Wear OS</div>
+<div class="kicker"><i></i> Link 1.2  ·  Free beta</div>
 <h1>Turn the bezel.<br><em>Scroll Reels.</em></h1>
-<p>Control Instagram Reels on your Android phone from your Galaxy Watch. Turn to skip, tap to pause, or hold to like.</p>
-<div class="actions"><a class="cta" href="#setup"><svg><use href="#download"/></svg>Download free</a><a href="#controls" class="secondary">See controls <svg><use href="#down"/></svg></a></div>
-<small>New watch-only beta · No phone APK needed</small>
+<p>Control Instagram Reels from your Galaxy Watch. See how many you’ve scrolled through and feel a gentle tap when it’s time for a break.</p>
+<div class="actions"><a class="cta" href="#setup"><svg><use href="#download"/></svg>Get Link</a><a href="#activity" class="secondary">See your stats <svg><use href="#down"/></svg></a></div>
+<small>Android 9+ &nbsp; / &nbsp; Wear OS 3+ &nbsp; / &nbsp; No extra login</small>
 </div>
 <div class="stage" id="demo" aria-label="Interactive simulation of the watch remote">
 <div class="scene">
@@ -52,85 +52,77 @@
 <div class="byline"><b></b><strong id="creator">summit.days</strong></div>
 <div class="progress"><i></i></div></div></div>
 <div class="wrist">
-<div class="strap"></div><div class="lug first"></div><div class="lug last"></div>
-<div class="shell"><div class="bezel" id="bezel" role="slider" aria-label="Turn the demo bezel" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" tabindex="0"></div>
+<div class="strap"></div><div class="lug first"></div><div class="lug last"></div><div class="quick"></div><div class="cushion"></div>
+<div class="shell"><div class="bezel" id="bezel" role="slider" aria-label="Turn the demo bezel" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" tabindex="0"><div class="scale" aria-hidden="true"><b style="--n:0">▼</b><b style="--n:1">05</b><b style="--n:2">10</b><b style="--n:3">15</b><b style="--n:4">20</b><b style="--n:5">25</b><b style="--n:6">30</b><b style="--n:7">35</b><b style="--n:8">40</b><b style="--n:9">45</b><b style="--n:10">50</b><b style="--n:11">55</b></div></div>
 <div class="dial">
-<div class="arcs"></div><div class="clock">10:08</div>
-<div class="dial-title">Reels</div>
+<svg viewBox="0 0 200 200" class="arcs" aria-hidden="true">
+<g transform="rotate(118 100 100)" stroke-width="4.2">
+<circle cx="100" cy="100" r="96" stroke="#282f1b" pathLength="360" stroke-dasharray="304 360"/>
+<circle cx="100" cy="100" r="90" stroke="#1b2439" pathLength="360" stroke-dasharray="304 360"/>
+<circle id="reel-ring" cx="100" cy="100" r="96" stroke="var(--lime)" pathLength="360" stroke-dasharray="146 360"/>
+<circle cx="100" cy="100" r="90" stroke="var(--sky)" pathLength="360" stroke-dasharray="203 360"/>
+</g></svg><div class="clock">10:08</div>
+<button class="dial-title" aria-label="Switch daily and session counts">24 Reels</button><span class="scope">Today</span>
 <button id="prev" aria-label="Previous Reel"><svg><use href="#up"/></svg></button>
 <button id="center" aria-label="Pause or play"><svg><use href="#play"/></svg></button>
 <button id="next" aria-label="Next Reel"><svg><use href="#down"/></svg></button>
 <button id="like" aria-label="Hold to like"><svg><use href="#heart"/></svg></button>
 <button id="sound" aria-label="Volume"><svg><use href="#speaker"/></svg></button>
-<span id="status" aria-live="polite">Turn bezel</span>
+<span id="status" aria-live="polite">10 min today</span>
 </div></div></div>
 </div>
-<div class="try"><svg><use href="#turn"/></svg> Drag the bezel or tap the watch <span>·</span> Demo</div>
+<div class="try"><svg><use href="#turn"/></svg> Drag the bezel or tap a button <span>·</span> Interactive demo</div>
 <noscript>Enable JavaScript for the demo.</noscript>
 </div></section>
+<section class="wrap block report" id="activity">
+<div class="copy"><div class="eyebrow">Scroll activity</div><h2>Where did those<br><em>ten minutes</em> go?</h2>
+<p>Tap the count on your watch to switch between today and this session. Open the phone app for your last seven days and your longest run.</p>
+<p>Choose a daily limit or a reminder every few Reels. A double pulse gives you a moment to decide whether to keep going.</p>
+<a class="secondary" href="#demo">Try the counter <svg><use href="#up"/></svg></a></div>
+<div class="sample">
+<div class="row"><h3>Today</h3><span>Demo data</span></div>
+<div class="row activity-data"><div class="target"><svg viewBox="0 0 160 160" aria-hidden="true"><g transform="rotate(-90 80 80)" stroke-width="12"><circle cx="80" cy="80" r="71" stroke="#333b24"/><circle id="report-reels" cx="80" cy="80" r="71" stroke="var(--lime)" pathLength="100" stroke-dasharray="48 100"/><circle cx="80" cy="80" r="54" stroke="#27334d"/><circle cx="80" cy="80" r="54" stroke="var(--sky)" pathLength="100" stroke-dasharray="66.7 100"/></g></svg><div><b id="total">24</b>Reels</div></div>
+<div class="numbers"><div>Reels today<b id="allowance">24 / 50</b></div><div>Remote time<b>10 min</b></div><div>Sessions<b>3</b></div></div></div>
+<div class="row weekhead"><strong>Last 7 days</strong><span>Reels</span></div>
+<div class="bars" aria-label="Demo week of remote activity"><div><i style="height:27.200000000000003%" ></i><span>Mon</span></div><div><i style="height:54.400000000000006%" ></i><span>Tue</span></div><div><i style="height:35.2%" ></i><span>Wed</span></div><div><i style="height:75.2%" ></i><span>Thu</span></div><div><i style="height:25.6%" ></i><span>Fri</span></div><div><i style="height:62.400000000000006%" ></i><span>Sat</span></div><div><i style="height:38.400000000000006%" id="today-bar"></i><span>Sun</span></div></div>
+</div></section>
 <section class="wrap block" id="controls">
-<div class="eyebrow">Controls</div><h2>One hand free.</h2>
+<div class="eyebrow">Controls</div><h2>On your wrist.</h2>
 <div class="features">
-<article><svg><use href="#turn"/></svg><h3>Turn to scroll</h3><p>Clockwise goes forward. Turn back for the previous Reel. Hold the Reels title to reverse direction.</p></article>
+<article><svg><use href="#turn"/></svg><h3>Turn to scroll</h3><p>Clockwise goes forward. Turn back for the previous Reel. Hold the count to reverse direction.</p></article>
 <article><svg><use href="#play"/></svg><h3>Tap for playback</h3><p>Tap the center to pause or resume. The two arrows let you jump between Reels without a bezel.</p></article>
 <article><svg><use href="#heart"/></svg><h3>Hold to like</h3><p>Press and hold the heart to send a double tap. A quick touch only shows a reminder.</p></article>
 <article><svg><use href="#speaker"/></svg><h3>Dial in the sound</h3><p>Tap the speaker and turn the bezel for media volume. Tap the center to mute, then the check to return.</p></article>
 </div></section>
 <section class="wrap block" id="setup">
-<div class="eyebrow">Free public betas · Wear OS 3+</div>
-<h2>Get GalaxyReels.</h2>
-<p>Choose one edition for your paired Android phone and Galaxy Watch. Both need a computer to install the watch app over Wi-Fi.</p>
-<article class="direct" id="direct"><div><div class="eyebrow">Watch only · Experimental</div>
-<h3>GalaxyReels Direct</h3>
-<p>No phone APK or Accessibility service. Use your watch as a Bluetooth remote. Your watch must support Bluetooth HID and your phone must accept touch input over Bluetooth.</p></div>
-<a class="cta" href="https://github.com/FaizanTabassum/galaxyreels/releases/download/direct-v0.1.0-beta1/GalaxyReels-Direct-watch.apk"><svg><use href="#download"/></svg>Direct watch APK</a></article>
-<div class="verify"><a href="https://github.com/FaizanTabassum/galaxyreels/releases/tag/direct-v0.1.0-beta1">Direct release notes ↗</a><a href="https://github.com/FaizanTabassum/galaxyreels/releases/download/direct-v0.1.0-beta1/Direct-SHA256SUMS.txt">SHA-256 checksum ↗</a></div>
-<p class="notice"><b>Direct sends input to whatever is on screen.</b> It can’t check which app is open or whether the phone is locked. Tap Stop before switching apps. Compatibility with physical devices and Instagram is unverified.</p>
-<div class="steps">
-<details><summary>01 &nbsp; Install Direct on your watch</summary>
-<p>Get <a href="https://developer.android.com/tools/releases/platform-tools">Android Platform Tools</a>. Put the watch APK in the platform-tools folder. Connect the computer and watch to the same trusted Wi-Fi network. In your watch settings, enable Developer options, ADB debugging and Wireless debugging. Choose <b>Pair new device</b>.</p>
-<p>Open Terminal in the platform-tools folder. Replace the uppercase placeholders with values from the watch. Enter your pairing code only when prompted. The pairing port and the connection port on the main Wireless debugging screen are usually different.</p>
-<pre><code>./adb pair IP:PAIR_PORT
-./adb connect IP:CONNECT_PORT
-./adb -s IP:CONNECT_PORT install -r GalaxyReels-Direct-watch.apk
-./adb disconnect IP:CONNECT_PORT</code></pre>
-<p>On Windows PowerShell, use <code>.\adb.exe</code> in place of <code>./adb</code>. Turn debugging off when done. <a href="https://developer.android.com/training/wearables/get-started/debugging">Wear OS instructions ↗</a></p></details>
-
-<details><summary>02 &nbsp; Choose your phone</summary><p>On your watch, open <b>GalaxyReels Direct</b>. Allow Nearby devices if prompted and choose your paired Android phone. Only accept the Bluetooth input connection on your own phone. No phone download is required.</p></details>
-<details><summary>03 &nbsp; Start and stop Direct</summary><p>Open a full-screen Reel on your unlocked phone and close any menus. Tap <b>Start remote</b> on the watch and try a single bezel turn. If the gesture lands in the wrong place, tap <b>Stop</b>. Some phones may ignore Bluetooth touch reports or map them differently.</p><p>Tap <b>Stop</b> at the top of the dial before leaving Reels. Direct also ends the session when the watch app loses focus or after 60 seconds without input. The demo above shows the original dial. Direct replaces the clock with Stop.</p></details>
-</div>
-<details class="classic"><summary>Original beta · Requires a phone app</summary>
-<p>The original edition uses Google Play services on both devices and Android Accessibility on the phone. It checks for Instagram before sending gestures. It requires Android 9 or newer.</p>
-<p class="warning"><b>If Play Protect blocks the phone APK, tap OK and leave protection on.</b> Google may block browser downloads that request Accessibility access. <a href="https://developers.google.com/android/play-protect/warning-dev-guidance">Google’s explanation ↗</a></p>
+<div class="eyebrow" id="direct">Get started</div><h2>One app on each device.</h2>
+<p>Install both signed APKs from the same Link release. This beta needs a paired Android phone, a Wear OS watch and Google Play services.</p>
 <div class="downloads">
-<article><svg><use href="#phone"/></svg><h3>Android phone</h3>
-<p>Open the phone APK on Android to install the companion.</p>
-<a class="cta" href="https://github.com/FaizanTabassum/galaxyreels/releases/download/v1.0.0-beta1/GalaxyReels-phone.apk"><svg><use href="#download"/></svg>Phone APK</a></article>
-<article><svg><use href="#watch"/></svg><h3>Galaxy Watch</h3>
-<p>Download the watch APK to your computer. Install it with ADB over Wi-Fi.</p>
-<a class="cta" href="https://github.com/FaizanTabassum/galaxyreels/releases/download/v1.0.0-beta1/GalaxyReels-watch.apk"><svg><use href="#download"/></svg>Watch APK</a></article>
+<article><svg><use href="#phone"/></svg><h3>Android phone</h3><p>Install the companion on your phone. Use the Remote tab to test the connection before granting Accessibility.</p>
+<a class="cta" href="https://github.com/FaizanTabassum/galaxyreels/releases/download/v1.2.0-beta1/GalaxyReels-phone.apk"><svg><use href="#download"/></svg>Phone APK</a></article>
+<article><svg><use href="#watch"/></svg><h3>Galaxy Watch</h3><p>Download this file on a computer. The watch app installs over Wi-Fi using Android Platform Tools.</p>
+<a class="cta" href="https://github.com/FaizanTabassum/galaxyreels/releases/download/v1.2.0-beta1/GalaxyReels-watch.apk"><svg><use href="#download"/></svg>Watch APK</a></article>
 </div>
-<div class="verify"><a href="https://github.com/FaizanTabassum/galaxyreels/releases/tag/v1.0.0-beta1">Release notes ↗</a><a href="https://github.com/FaizanTabassum/galaxyreels/releases/download/v1.0.0-beta1/SHA256SUMS.txt">SHA-256 checksums ↗</a></div>
-<p class="notice">Use the two original APKs together. Direct is a separate edition. Physical watch testing with Instagram is still pending. This beta is distributed directly through GitHub.</p>
-<div class="steps">
-<details><summary>01 &nbsp; Install the original watch app over Wi-Fi</summary>
-<p>Get <a href="https://developer.android.com/tools/releases/platform-tools">Android Platform Tools</a>. Put the watch APK in the platform-tools folder. Connect the computer and watch to the same trusted Wi-Fi network. In your watch settings, enable Developer options, ADB debugging and Wireless debugging. Choose <b>Pair new device</b>.</p>
-<p>Open Terminal in the platform-tools folder. Replace the uppercase placeholders with values from the watch. Enter your pairing code only when prompted. The pairing port and the connection port on the main Wireless debugging screen are usually different.</p>
+<div class="verify"><a href="https://github.com/FaizanTabassum/galaxyreels/releases/tag/v1.2.0-beta1">Release notes ↗</a><a href="https://github.com/FaizanTabassum/galaxyreels/releases/download/v1.2.0-beta1/SHA256SUMS.txt">SHA-256 checksums ↗</a></div>
+<details><summary>01 &nbsp; Install on your watch</summary>
+<p>Keep the watch and computer on the same trusted Wi-Fi. Download <a href="https://developer.android.com/tools/releases/platform-tools">Android Platform Tools</a> and put the watch APK in the platform-tools folder. In watch Developer options, enable ADB debugging and Wireless debugging. Tap Pair new device.</p>
+<p>In Terminal, open the platform-tools folder. Replace the placeholders with the watch’s addresses. Enter the code privately at the pairing prompt. Use the connection port on the main Wireless debugging screen for the remaining commands.</p>
 <pre><code>./adb pair IP:PAIR_PORT
 ./adb connect IP:CONNECT_PORT
 ./adb -s IP:CONNECT_PORT install -r GalaxyReels-watch.apk
 ./adb disconnect IP:CONNECT_PORT</code></pre>
-<p>On Windows PowerShell, use <code>.\adb.exe</code> in place of <code>./adb</code>. Turn debugging off when done. <a href="https://developer.android.com/training/wearables/get-started/debugging">Wear OS instructions ↗</a></p></details>
-<details><summary>02 &nbsp; Allow phone controls</summary><p>Open GalaxyReels on your phone, read the permission details and switch on <b>Allow watch control</b>. Tap <b>Open Accessibility</b> and choose <b>GalaxyReels remote</b> under Installed apps or Downloaded apps.</p><p>Accessibility is powerful. Only grant it if you trust the app. If Android restricts this setting, review <a href="https://support.google.com/android/answer/12623953">Google’s safety guidance</a> before proceeding. You can turn off the remote or revoke access at any time.</p></details>
-<details><summary>03 &nbsp; Start scrolling</summary><p>On your unlocked phone, open Instagram Reels in portrait, full screen, with comments and menus closed. Launch GalaxyReels on your watch. Turn the bezel or tap the down arrow. Tap the watch clock to keep the remote awake for up to five minutes.</p><p>The companion can check which app is active, but it can’t identify the screen within Instagram. Use it only on a Reel. A tap in another view could activate a different control.</p></details>
-</div></details></section>
+<p>In Windows PowerShell use <code>.\adb.exe</code> instead of <code>./adb</code>. Skip pairing if the computer is already paired. Turn debugging off after installation. <a href="https://developer.android.com/training/wearables/get-started/debugging">Wear OS instructions ↗</a></p></details>
+<details><summary>02 &nbsp; Test the connection</summary><p>Open GalaxyReels Link on both devices. On your phone choose <b>Remote → Test watch controls</b>. Turn the bezel and check for a new command on your phone. Test mode leaves volume and Instagram unchanged. Tap <b>End test</b> when you’re done.</p></details>
+<details><summary>03 &nbsp; Enable the remote</summary><p>Review the phone disclosure. Turn on <b>Allow watch control</b> and choose <b>Open Accessibility → Installed apps → GalaxyReels remote</b>. Keep Play Protect on. If Android blocks this step, stop there.</p><p>Open a full-screen Reel in portrait on your unlocked phone. Close comments and menus. Link checks the foreground app and window size but can’t distinguish between screens inside Instagram. Use it only on Reels.</p></details>
+</section>
 <section class="wrap block" id="faq"><div class="eyebrow">FAQ</div><h2>Good to know.</h2>
-<details><summary>Will my Galaxy Watch work?</summary><p>GalaxyReels targets Galaxy Watches running Wear OS 3 or newer, with a paired Android phone. Older Tizen models and iPhone pairing aren’t supported. Turn on the touch bezel in watch settings if your model offers it. On-screen arrows work without rotary input.</p></details>
-<details><summary>Why did Play Protect block the phone app?</summary><p>Google may block an app downloaded from a browser when it requests sensitive permissions such as Accessibility. Keep Play Protect on and dismiss the warning. Direct uses the Bluetooth connection from your watch and needs no phone app. If your device blocks a download, stop there. <a href="https://developers.google.com/android/play-protect/warning-dev-guidance">Read Google’s guidance ↗</a></p></details>
-<details><summary>What does the phone app access?</summary><p>Android grants the Accessibility service the ability to inspect windows and dispatch gestures. GalaxyReels checks the active app and its bounds, sends your requested gestures, and changes phone media volume. It doesn’t collect captions, messages, screenshots or account details. Google Play services handles commands and status through the Wear OS Data Layer, which can use Google’s cloud when Bluetooth is unavailable.</p></details>
-<details><summary>Why isn’t the watch responding?</summary><p>For Direct, make sure the watch is paired, Nearby devices is allowed and your phone supports Bluetooth touch input. If the watch reports a connection but no gestures work, stop the session. For the original edition, check that both apps are installed from the same release and the phone shows “Phone ready”. Unlock the phone, open a Reel, then tap the status below the watch controls to retry. Keep automatic time enabled on both devices. Try the arrows if your watch doesn’t report bezel input.</p></details>
-<details><summary>Does the demo use my Instagram account?</summary><p>No. The demo uses three illustrative stills and simulated controls. On your devices, the center button sends a single tap, and holding the heart sends a double tap. Instagram’s response depends on its version and what’s visible. A confirmation indicates local dispatch. It cannot verify what happened in Instagram.</p></details>
-<details><summary>Where can I report a bug?</summary><p><a href="https://github.com/FaizanTabassum/galaxyreels/issues">Open a GitHub issue</a> with the watch model, Wear OS version, phone model, Instagram version and what happened. Leave out account information, private messages and pairing codes.</p></details>
+<details><summary>How does Link count Reels?</summary><p>One completed forward swipe from Link adds one to the counter. Backward swipes, manual scrolling and test mode don’t count. Instagram can’t confirm that a new Reel loaded. Remote time estimates activity from brief checks while Instagram is in front and Link is active. Sessions expire after 90 seconds without input.</p></details>
+<details><summary>Can I install the watch app from my phone?</summary><p>The phone’s Watch setup option can download the matching APK. This beta still needs a computer for watch installation and updates. Once installed, turn off debugging. Installing directly from your phone through Google Play requires a published Wear OS listing.</p></details>
+<details><summary>Which watch is shown?</summary><p>The interactive illustration is based on the Galaxy Watch8 Classic with a physical rotating bezel. The original Link controls were tested on a Watch6 Classic. Wear OS 3 or later is required. On watches without a physical bezel, try the arrows.</p></details>
+<details><summary>What if I see a mouse pointer?</summary><p>Stop the earlier GalaxyReels Direct app. Open GalaxyReels Link on your phone and watch. Link uses the phone companion for taps, swipes and media volume.</p></details>
+<details><summary>What stays private?</summary><p>Accessibility lets Link check the active window and send gestures. Link stores seven days of activity totals on your phone. You can clear them under Limits. Today’s totals, settings and commands travel via Google Play services, which can use Google’s cloud. Link collects no captions, screenshots, messages or credentials.</p></details>
+<details><summary>What if Android blocks installation?</summary><p>Leave protection enabled and dismiss the warning. Google may block downloaded apps that request Accessibility. <a href="https://developers.google.com/android/play-protect/warning-dev-guidance">Read Google’s guidance ↗</a></p></details>
+<details><summary>Where can I report a problem?</summary><p><a href="https://github.com/FaizanTabassum/galaxyreels/issues">Open an issue</a> with the device models, app version and what happened. Leave out pairing codes and private content.</p></details>
 </section>
 </main>
 <footer class="wrap"><a href="#top" class="logo"><img src="assets/mark.svg" width="32" height="32" alt="">GalaxyReels</a><p>Independent project by <a href="https://github.com/FaizanTabassum">Faizan Tabassum</a>.<br>Unaffiliated with Samsung, Meta or Instagram.</p></footer>

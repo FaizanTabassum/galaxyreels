@@ -5,12 +5,32 @@ const slides = $('#slides'), effect = $('#effect'), liked = new Set();
 const creators = ['summit.days','tide.lines','after.rain'];
 let index = 0, paused = false, audioMode = false, level = 6, muted = false;
 let turns = 0, resetTimer, audioTimer, holdTimer, pointer = null, lastAngle = 0, distance = 0;
+let daily = 24, session = 7, showRun = false;
+function counters() {
+  const count = showRun ? session : daily;
+  $('.dial-title').textContent = audioMode ? 'Volume' : count+(count===1?' Reel':' Reels');
+  $('.scope').textContent = audioMode ? 'Sound' : showRun ? 'Session' : 'Today';
+  $('.scope').style.color = audioMode ? 'var(--sky)' : showRun ? '#ffc46d' : 'var(--lime)';
+  $('#total').textContent = daily;
+  $('#allowance').textContent = daily+' / 50';
+  $('#today-bar').style.height = Math.min(100,daily*1.6)+'%';
+  for (const [selector,span] of [['#reel-ring',304],['#report-reels',100]]) {
+    $(selector).setAttribute('stroke-dasharray', Math.min(1,daily/50)*span+' 360');
+    $(selector).setAttribute('stroke',daily>=50?'var(--pink)':'var(--lime)');
+  }
+}
+$('.dial-title').onclick = ()=>{
+  if(audioMode) return;
+  showRun=!showRun;
+  counters();
+  normal();
+};
 function drawKey(id, icon, label) {
   $(id+' use').setAttribute('href','#'+icon);
   $(id).setAttribute('aria-label',label);
 }
 function normal() {
-  statusLine.textContent = audioMode ? 'Turn for vol.' : 'Turn bezel';
+  statusLine.textContent = audioMode ? 'Turn for volume' : showRun ? '3 min this run' : '10 min today';
   effect.className = '';
   effect.textContent = paused ? 'Paused' : '';
 }
@@ -27,8 +47,7 @@ function volumeMode(on) {
   clearTimeout(resetTimer);
   audioMode = on;
   dial.classList.toggle('audio',on);
-  $('.dial-title').textContent = on ? 'Volume' : 'Reels';
-  $('#like').hidden = on;
+  counters();
   drawKey('#prev',on?'minus':'up',on?'Volume down':'Previous Reel');
   drawKey('#next',on?'plus':'down',on?'Volume up':'Next Reel');
   drawKey('#center',on?'mute':'play',on?'Mute or unmute':'Pause or play');
@@ -42,6 +61,8 @@ function showVolume() {
 }
 function turn(step) {
   if (audioMode) {
+    turns+=step;
+    $('.scale').style.transform = 'rotate('+turns*30+'deg)';
     level = Math.max(0, Math.min(10,level+step));
     muted = (level===0);
     showVolume();
@@ -50,7 +71,9 @@ function turn(step) {
   turns += step;
   index = (index + step + creators.length) % creators.length;
   slides.style.transform = 'translateY(-'+index*100+'%)';
-  $('.arcs').style.transform = 'rotate('+turns*120+'deg)';
+  $('.scale').style.transform = 'rotate('+turns*30+'deg)';
+  if(step>0){daily++;session++;}
+  counters();
   bezel.setAttribute('aria-valuenow',index+1);
   bezel.setAttribute('aria-valuetext',creators[index]);
   $('#creator').textContent = creators[index];
@@ -58,7 +81,7 @@ function turn(step) {
   $('.screen').classList.remove('paused');
   paused = false;
   $('.progress i').getAnimations().forEach(a=>{a.currentTime=0;});
-  flash(step>0?'Next':'Previous');
+  flash(step>0 ? (daily===50 ? '50 Reels today' : session%10===0 ? session+' in a row' : 'Next') : 'Previous');
 }
 $('#prev').onclick = ()=>turn(-1);
 $('#next').onclick = ()=>turn(1);
